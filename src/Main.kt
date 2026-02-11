@@ -1,29 +1,63 @@
-import Exercicio17.Pessoa
 import Exercicio18.Produto
+import Exercicio20.Funcionario
+import Exercicio20.Gerente
 
+/*
 fun main() {
-//    val preco = intArrayOf(10, 20 ,30)
-//    mediaIdade(preco)
-//    calculoFatoreal(20)
+    val preco = intArrayOf(10, 20 ,30)
+    mediaIdade(preco)
+    calculoFatoreal(20)
 
-//    val pessoa = Pessoa()
-//    pessoa.nome = "Van Dijk"
-//    pessoa.idade = 34
-//    pessoa.cidade = "Holanda"
-//    pessoa.message()
+    val pessoa = Pessoa()
+    pessoa.nome = "Van Dijk"
+    pessoa.idade = 34
+    pessoa.cidade = "Holanda"
+    pessoa.message()
 
-//    val arrayProdutos = arrayOf(
-//        Produto("Maça", 2.99),
-//        Produto("Banana", 4.99)
-//    )
-//    produtoCaro(arrayProdutos)
+    val arrayProdutos = arrayOf(
+        Produto("Maça", 2.99),
+        Produto("Banana", 4.99)
+    )
+    produtoCaro(arrayProdutos)
 }
 
+ */
+/*
+fun main () {
+    var titular = ContaBancaria()
+
+    titular.nomeTitular = "Vinicius"
+    titular.depositar(500.0)
+
+    println(titular.verificarSaldo())
+
+    titular.saque(100.0)
+    println(titular.verificarSaldo())
+
+}
+
+ */
+
+fun main () {
+    val funcionario = Funcionario()
+    funcionario.nome = "Cleidosvaldo"
+    funcionario.salario = 1000.0
+
+    println(funcionario.mostraSaldo())
+
+    val gerente = Gerente()
+    gerente.nome = "Cristian"
+    gerente.salario = 2000.0
+
+    println("Salario gerente ${gerente.mostraSaldo()}")
+
+
+}
 // Exercicio 12
 fun contaMultiplos () {
     val range = (1 .. 100).toList()
 
-    for (numero in range) {
+    /*for (numero in range) {
         if (numero % 3 == 0 && numero % 5 == 0) {
             println("batatinha Quente")
             println("$numero é multiplo de 3 e 5")
@@ -39,6 +73,15 @@ fun contaMultiplos () {
             println("$numero n")
             println()
         }
+    }
+
+     */
+
+    for (numero in range) {
+        println(numero)
+        if (numero % 3 == 0) print("Batata")
+        if (numero % 5 == 0) print("Quente")
+        println()
     }
 }
 
@@ -72,13 +115,15 @@ fun mediaIdade (array: IntArray) {
 
     var totalIdade = 0
 
+    val maioresIdade = array.filter { it >= 18 }
+
     var i = 0
-    for (numero in array) {
+    for (numero in maioresIdade) {
         totalIdade += numero
 
-        if (i == array.size - 1) {
-            val mediaIdade = totalIdade / array.size
-            println("Valor de i = $i, tamanho do array = ${array.size}")
+        if (i == maioresIdade.size - 1) {
+            val mediaIdade = totalIdade / maioresIdade.size
+            println("Valor de i = $i, tamanho do array = ${maioresIdade.size}")
             println("A media de idade é $mediaIdade")
         }else {
             i++
